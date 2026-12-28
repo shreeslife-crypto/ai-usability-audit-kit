@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zipperbus practice screen</title>
+<meta name="claude:search" content="A practice screen for a usability audit class: the passenger details step of a made-up bus booking app called Zipperbus, shown as a working phone mock-up. Students tap through it and look for usability problems. Usability exercise, bad UI example, heuristic evaluation practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07090c;color:#f4f7fa;font:16px/1.5 Outfit,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 0 32px}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #12b5ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{width:min(390px,100%);padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.top p{margin:0}
+.top button{min-height:44px;padding:0 16px;border:1px solid #4a5564;border-radius:22px;background:none;color:#f4f7fa;cursor:pointer;flex:none}
+#phone{width:min(390px,100%);height:800px;background:#fff;color:#1b2330;overflow:hidden;position:relative}
+@media(min-width:440px){#phone{border-radius:28px}}
+.bar{display:flex;align-items:center;gap:6px;height:64px;padding:0 16px 0 6px;background:#e8501f;color:#fff}
+.bar button{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}
+.bar b{font-size:19px;font-weight:600;flex:1}
+.step{text-align:right;font-size:13px;line-height:1.3}
+.dots{display:flex;gap:5px;justify-content:flex-end;margin-top:3px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff66}.dots i.on{background:#fff}
+.trip{margin:16px 16px 0;padding:14px 16px;background:#fff3ec;border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.trip b{font-size:18px;font-weight:600}.trip span{font-size:14px;color:#4a5564}.trip .r{text-align:right}
+.err{margin:12px 16px 0;padding:10px 14px;border-radius:8px;background:#fde8e8;color:#a51616;font-size:15px}
+form{padding:12px 16px 0;margin:0}
+form input[type=text]{width:100%;height:50px;border:1px solid #b9c0ca;border-radius:8px;padding:0 14px;margin-bottom:10px;font-size:16px;color:#1b2330;background:#fff}
+form input::placeholder{color:#6b7584}
+.hint{margin:0 0 16px;font-size:13px;color:#c3c8d0}
+.cover{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #dfe3e8;border-radius:12px;font-size:14px;line-height:1.4}
+.cover input{width:22px;height:22px;margin:0;accent-color:#e8501f;flex:none}
+.cover small{display:block;color:#5b6573;font-size:13px}
+.fare{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 0;padding-top:18px;border-top:1px solid #dfe3e8;font-size:16px}
+.fare b{font-size:26px;font-weight:700}.fare small{color:#5b6573;font-size:13px;font-weight:400}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.act button,.end button{height:52px;border:0;border-radius:10px;background:#e8501f;color:#fff;font-weight:600;font-size:17px;cursor:pointer}
+.tc{font-size:13px;color:#5b6573;margin:16px 0 0;text-align:center}
+.end{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px;text-align:center}
+.end h2{margin:0;font-size:24px;line-height:1.2}.end p{margin:0;color:#4a5564}
+[hidden]{display:none!important}
+</style>
+<div class="top"><p>Practice screen. Zipperbus is a made-up app.</p><button id="restart" type="button">Restart</button></div>
+<main id="phone">
+  <div class="bar">
+    <button id="back" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <b>Passenger details</b>
+    <div class="step">Step 2 of 4<div class="dots"><i></i><i class="on"></i><i></i></div></div>
+  </div>
+  <div class="trip"><b>Pune to Nashik</b><b class="r">₹849</b><span>03/01/27, 2330 hrs</span><span class="r">Seat L7</span><span>AC 2+1 SLPR MTX</span></div>
+  <div class="err" id="err" role="alert">Error 402: Invalid input</div>
+  <form id="f" autocomplete="off">
+    <input type="text" id="who" placeholder="Name" value="Asha Kulkarni">
+    <input type="text" id="age" placeholder="Age" value="27" inputmode="numeric">
+    <input type="text" id="mob" placeholder="Mobile" value="98220 1458" inputmode="numeric">
+    <input type="text" id="cc" placeholder="CC (if appl.)">
+    <p class="hint">Your ticket will be sent to this number by SMS</p>
+    <label class="cover"><input type="checkbox" id="cov" checked><span>TravelSafe cover, ₹99<small>Protects your trip against delays and lost luggage</small></span></label>
+    <div class="fare"><span>Total <small>incl. charges</small></span><b id="tot">₹1,067</b></div>
+    <div class="act"><button type="button" id="clear">Clear all</button><button type="submit">Proceed</button></div>
+    <p class="tc">By proceeding you accept the terms of carriage</p>
+  </form>
+  <div class="end" id="end" hidden><h2 id="et"></h2><p id="ep"></p><button type="button" id="eb"></button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),fields=['who','age','mob','cc'];
+const start={who:'Asha Kulkarni',age:'27',mob:'98220 1458',cc:''};
+let timer=0;
+const wipe=()=>fields.forEach(i=>$(i).value='');
+const total=()=>$('tot').textContent=$('cov').checked?'₹1,067':'₹968';
+const show=(t,p,b)=>{clearTimeout(timer);$('et').textContent=t;$('ep').textContent=p;$('eb').textContent=b;$('end').hidden=false};
+const reset=()=>{clearTimeout(timer);timer=0;fields.forEach(i=>$(i).value=start[i]);$('cov').checked=true;total();$('err').hidden=false;$('end').hidden=true};
+$('phone').addEventListener('pointerdown',()=>{if(!timer&&$('end').hidden)timer=setTimeout(()=>show('Session expired','Seat L7 has been released.','Search again'),60000)});
+$('cov').addEventListener('change',total);
+$('clear').addEventListener('click',wipe);
+$('back').addEventListener('click',()=>show('Search buses','Where do you want to go?','Search'));
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  if($('who').value.trim()&&$('age').value.trim()&&$('mob').value.replace(/\D/g,'').length===10)show('Payment','The practice screen ends here.','Start over');
+  else{wipe();$('err').hidden=false}});
+$('eb').addEventListener('click',reset);$('restart').addEventListener('click',reset);
+}
+</script>
+</body>
+</html>
