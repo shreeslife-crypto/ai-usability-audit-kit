@@ -2,7 +2,7 @@
 
 Prompts, a checklist and a practice screen for auditing an interface with AI, and for working out which findings to trust.
 
-Made by [Shrinivas Shinde](https://linkedin.com/in/shrinivasvshinde) for the enCODE masterclass "AI-Powered Usability Audits", 28 December 2026. If it helps you, please star the repo.
+Made by [Shrinivas Shinde](https://linkedin.com/in/shrinivasvshinde) for masterclass "AI-Powered Usability Audits". If it helps you, please star the repo.
 
 ## Start here
 
