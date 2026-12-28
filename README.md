@@ -1,10 +1,78 @@
 # AI usability audit kit
 
-Prompts, a checklist and a practice screen for auditing an interface with AI, and for working out which findings to trust.
+Everyday AI prompts, plus a checklist and a practice screen for auditing an interface with AI and working out which findings to trust.
 
 Made by [Shrinivas Shinde](https://linkedin.com/in/shrinivasvshinde) for masterclass "AI-Powered Usability Audits". If it helps you, please star the repo.
 
-## Start here
+**Jump to:** [Everyday AI basics](#everyday-ai-basics) · [Run a usability audit](#run-a-usability-audit) · [Licence](#licence)
+
+## Everyday AI basics
+
+These work in Claude, ChatGPT, Gemini and similar tools.
+
+| Do | Don't |
+| --- | --- |
+| Say who it's for and what you need it for | Paste passwords, bank details or anyone's private information |
+| Give an example of what good looks like | Upload confidential work or client files unless your company allows that tool |
+| Ask for one thing at a time | Trust an answer because it sounds confident |
+| Tell it the length and format you want | Submit its work as yours where that isn't allowed |
+| Check facts, numbers and links yourself | Say "users said" when only the AI said it |
+| Try your own answer first, then compare | |
+
+### Basic prompts
+
+Change the words in square brackets.
+
+**Learn something**
+
+```text
+Explain [topic] to me as a beginner. Use one everyday example,
+then ask me 3 questions to check I understood.
+```
+
+**Improve your writing**
+
+```text
+Fix the grammar and make this clearer. Keep my tone and meaning,
+and list what you changed: [paste text]
+```
+
+**Summarise**
+
+```text
+Summarise this in 5 points for [who]. Use only what's in the text,
+and tell me if anything is unclear: [paste text]
+```
+
+**Get ideas**
+
+```text
+I need ideas for [goal]. My limits are [time, budget, tools].
+Give me 5 different options with one downside each.
+```
+
+**Make a decision**
+
+```text
+I'm choosing between [A] and [B]. What matters most to me is [priorities].
+Ask me 3 questions before you suggest one.
+```
+
+**Get honest feedback**
+
+```text
+Review this as a strict [teacher/design lead]. Give me the 3 biggest
+problems and how to fix each: [paste work]
+```
+
+**Check the answer** (if you remember only one, make it this)
+
+```text
+What in your last answer could be wrong or out of date?
+What should I verify myself?
+```
+
+## Run a usability audit
 
 1. Open the [practice screenshot](practice/zipperbus-practice-screen.png). Zipperbus is a made-up bus booking app with usability problems planted in it.
 2. Take two minutes and write down every problem you can see.
